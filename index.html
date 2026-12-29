@@ -1235,6 +1235,11 @@
 
     function showCurrent() {
       const item = gallery[index];
+      // hide the previous picture, then reveal the new one only after it has loaded
+      lbImg.style.transition = 'opacity .25s ease';
+      lbImg.style.opacity = '0';
+      lbImg.onload = () => { lbImg.style.opacity = '1'; };
+      lbImg.removeAttribute('src');
       lbImg.src = item.src.replace('images/', 'full/');
       lbImg.alt = item.caption || '';
       cur.s = 1; cur.x = 0; cur.y = 0;
